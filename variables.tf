@@ -13,3 +13,7 @@ variable "public_key_path" {
 variable "worker_number" {
   default = 2
 }
+
+variable "cluster_state" {
+  default = "running"
+}

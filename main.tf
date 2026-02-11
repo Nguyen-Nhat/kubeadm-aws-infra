@@ -24,10 +24,11 @@ resource "aws_security_group" "k8s_cluster" {
   }
 
   ingress {
+    description = "All traffic within the VPC"
     from_port   = 0
     to_port     = 0
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    protocol    = "-1"
+    cidr_blocks = ["172.31.0.0/16"]
   }
 
   egress {
@@ -75,13 +76,13 @@ resource "aws_instance" "worker" {
 
 resource "aws_ec2_instance_state" "state_master" {
   instance_id = aws_instance.master.id
-  state = "running"
+  state = var.cluster_state
 }
 
 resource "aws_ec2_instance_state" "state_worker" {
   count = var.worker_number
   instance_id = aws_instance.worker[count.index].id
-  state = "running"
+  state = var.cluster_state
 }
 resource "local_file" "node_ips" {
   filename = "ip.txt"
